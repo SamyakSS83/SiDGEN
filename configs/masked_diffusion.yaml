@@ -1,0 +1,84 @@
+# Data paths
+data_dir: ./data/experiments/diffusion/
+output_dir: ./runs/sidgen
+exp_dir_prefix: default
+
+# Sequence settings
+sequence_type: esm_zip
+esm_model_name: esm2_t33_650M_UR50D
+seq_embedding_dim: 1280
+
+# SMILES/Ligand settings
+tokenizer_json_name: tokenizer_smiles_diffusion
+randomize_smiles: true
+sample_smiles: false
+augment_smiles: false
+
+# Training parameters
+epochs: 10
+learning_rate: 0.0001
+weight_decay: 0.01
+optimizer: AdamW
+dropout: 0.1
+precision: bf16-mixed
+float: bfloat16
+
+# Batch settings
+batch_volume: 8000000
+max_size_batch: 16
+accumulate_grad_batches: 2
+
+# Data splitting
+split: RANDOM
+splitting_cutoff: 0.4
+valid_fraction: 0.1
+test_fraction: 0.1
+
+# Decoder settings
+num_heads_decoder: 8
+num_decoder_layers: 4
+decoder_hidd_dim: 1280
+expand_feedforward: 3
+decoder_name: decoder_re
+
+# System settings
+gpus: "[5]"
+num_workers: 8
+seed: 188
+
+# Folding / Triangle Prototype (Phase 2)
+use_folding: true
+pair_dim: 64
+folding_heads: 8
+folding_head_dim: 16
+folding_transition_factor: 3
+folding_coarse_stride: 4
+pooling_mode: diffpool
+folding_mode: basic
+triangle_every_k: 0
+use_tib_conditioning: true
+
+# Diffusion / Sampling Parameters
+noise_type: loglinear
+parametrization_strategy: subs
+sampling_steps: 100
+nucleus_p: 0.9
+eta: 0.1
+noise_removal: true
+
+# Advanced Logic
+use_curriculum: true
+curriculum_epochs: 2
+invalid_penalty: 0.0
+sample_eval_every: 50
+sample_eval_n: 8
+# In-loop validity penalty (paper-aligned; Monte-Carlo estimate, no gradients through RDKit)
+validity_penalty_weight: 0.1
+validity_penalty_every: 100
+validity_penalty_n: 32
+grad_clip: 1.0
+logit_temp_min: 1.0
+logit_temp_max: 1.0
+logit_temp_gamma: 1.0
+cfg_guidance_w: 0.0
+cfg_every_k: 0
